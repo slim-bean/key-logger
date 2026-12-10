@@ -5,6 +5,8 @@ A key logger which outputs to a Loki-friendly logfmt format. Supports Windows an
 
 ## Build
 
+Requires Go 1.26 or newer.
+
 ```
 go build -o key-logger ./cmd/key-logger/
 ```
