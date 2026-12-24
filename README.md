@@ -22,6 +22,8 @@ GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -mod=vendor -o key-logger.exe .
 
 The cross-build does not validate Windows runtime capture. macOS native capture
 requires separate testing on macOS. Dependency changes must regenerate `vendor/`.
+Synthetic full Loki-response fixtures cover scanner word boundaries, escaped label
+keys/values, entry ordering and malformed strings without contacting a Loki server.
 
 ## Usage
 

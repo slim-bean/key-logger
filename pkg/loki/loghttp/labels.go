@@ -26,11 +26,9 @@ func (l *LabelSet) UnmarshalJSON(data []byte) error {
 		if err != nil {
 			return err
 		}
-		k, err := jsonparser.ParseString(key)
-		if err != nil {
-			return err
-		}
-		(*l)[k] = v
+		// ObjectEach has already unescaped the key. Decoding it again
+		// would corrupt literal backslashes (for example, \\t becomes a tab).
+		(*l)[string(key)] = v
 		return nil
 	})
 }
