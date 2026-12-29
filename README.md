@@ -16,7 +16,7 @@ go build -o key-logger ./cmd/key-logger/
 Run synthetic Loki parsing and playback checks without starting capture or services:
 
 ```bash
-go test -mod=vendor -race ./pkg/loki/loghttp ./pkg/playback ./pkg/buffer
+go test -mod=vendor -race ./pkg/loki/loghttp ./pkg/playback ./pkg/buffer ./pkg/loki ./pkg/s3
 GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -mod=vendor -o key-logger.exe ./cmd/key-logger
 ```
 
@@ -24,6 +24,11 @@ The cross-build does not validate Windows runtime capture. macOS native capture
 requires separate testing on macOS. Dependency changes must regenerate `vendor/`.
 Synthetic full Loki-response fixtures cover scanner word boundaries, escaped label
 keys/values, entry ordering and malformed strings without contacting a Loki server.
+The Prometheus HTTP-client factory is checked against a loopback TLS fixture with
+HTTP/2 enabled and disabled, Unicode-hostname conversion, repeated requests and
+Loki-response decoding. The fixture trusts its own certificate and never uses
+public DNS. Actual Loki push disables HTTP/2; this check is not native capture or
+HTTP/2 push validation.
 
 ## Usage
 
